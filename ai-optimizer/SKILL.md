@@ -123,12 +123,11 @@ What one real case measured, on 38 short rule-following tasks:
 
 | Setup | Score | Cost per answer |
 |---|---|---|
-| Strongest model alone | 96% | US$ 0.043 |
 | Mid model alone | 99% | US$ 0.021 |
 | Mid model + stronger advisor | 96% to 99% | US$ 0.020 to 0.052 |
 | Small model alone | 82% | US$ 0.004 |
 
-The mid model matched the strongest one at half the cost. The advisor changed nothing on short tasks. The small model lost 15 points, so it stayed only in read-only search subagents.
+The advisor changed nothing on short tasks: the mid model alone scored the same for the same cost or less. The small model lost 17 points, so it stayed only in read-only search subagents. Check which model your default really is before you label a run: in this case the "strongest model" baseline turned out to be the mid model with an advisor.
 
 ## Phase 6: keep the eval alive
 
