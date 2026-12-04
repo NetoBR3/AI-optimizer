@@ -54,6 +54,56 @@ The `scripts/` folder of this skill has the eval ready. Do not write another one
 4. Run only some tasks by adding their ids: `python scripts/run.py test 3 id-one id-two`.
 5. To test a variation, use the variables: `EVAL_EFFORT` (effort), `EVAL_EXTRA` (options for `claude`, such as `--model sonnet`), `EVAL_SETTINGS` (a settings file) and `EVAL_DIRS` (extra folders to read).
 
+## Starter pack: rules that already proved themselves
+
+These rules raised the score in the real case. Offer them to the person in Phase 1, right after the first score. Adapt the numbers and the language to the person. Add one group at a time and run the eval after each one. Keep a group only if the score rises or the cost falls.
+
+**A visible sign that the rules loaded** (CLAUDE.md)
+
+1. Start every answer with my first name: "Ana,".
+
+This is a canary. When the name is there, the person sees at a glance that Claude read the rules. When the name is missing, Claude is answering without the rules, and the person should distrust that answer. Add one eval task that only checks the name (`starts_with`).
+
+**Shorter, more direct answers** (CLAUDE.md)
+
+1. Answers to me: up to 30 words. Say the conclusion first. Go over 30 only when I ask for detail, steps or a report.
+2. Do not add context, sources, caveats or offers of help I did not ask for.
+3. Yes-or-no question: one sentence with the answer and one with the reason. Stop there.
+4. Steps: write only the numbered list, with no sentence after it.
+5. A fact read from memory: do not state the age of the data, do not say "I did not verify" and do not say "this comes from memory".
+6. In conversation, no tables. A report or comparison I ask for: tables only, one page.
+7. Give one recommendation, not a list of options.
+
+**Less asking** (CLAUDE.md)
+
+1. Do it without asking. Ask only before sending, publishing, spending or choosing a brand.
+2. Every question to me comes with clickable options, never at the end of a text.
+
+**Memory in order**
+
+1. The memory index holds one line per file and stays under 150 lines.
+2. Write every fact with its date.
+3. Old fact: fix the file. Do not add a new fact that contradicts the old one.
+4. A long memory file starts with a two-line summary.
+5. Check the index against the files. A stale index line beats the correct file.
+
+**Hooks for the "never" rules**
+
+1. Deny sending e-mail from the wrong address or through the wrong tool. Drafts only.
+2. Deny deleting old versions in the folders the person names.
+3. Ask before changing production data.
+
+**Lean team**
+
+1. Routine e-mail drafts get a self-check, not a reviewer agent.
+2. Reviewers stay where a mistake is expensive: purchases, prices, published images.
+3. A reviewer judges like the person does and gets its own eval of approved and rejected pieces.
+
+**Weekly watch**
+
+1. Schedule `scripts/weekly.py` once a week.
+2. Warn the person only on "DROP".
+
 ## Phase 1: trim the context
 
 Everything that loads in every session competes for the model's attention. The more text, the worse it follows each line.
