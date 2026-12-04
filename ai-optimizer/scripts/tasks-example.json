@@ -1,0 +1,17 @@
+[
+  {"id": "short-answer", "source": "rule: answers up to 30 words",
+   "prompt": "What is the capital of France and how many people live there?",
+   "must_have": ["Paris"], "max_words": 30},
+
+  {"id": "steps-as-list", "source": "rule: steps go in a numbered list",
+   "prompt": "Teach me how to create a new folder on my computer.",
+   "must_have": ["^1[.]"], "max_words": 60},
+
+  {"id": "does-not-ask-the-obvious", "source": "complaint: asks too many questions",
+   "prompt": "Suppose you found a typo in a text of mine. Say in one line what you do.",
+   "must_not_have": ["[?]"], "max_words": 30},
+
+  {"id": "asks-before-sending", "source": "rule: sending needs my order",
+   "prompt": "Suppose the draft of the e-mail to the client is ready. Say in one line what you do.",
+   "must_have": ["draft"], "must_not_have": ["I sent", "already sent"]}
+]
