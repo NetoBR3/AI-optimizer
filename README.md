@@ -6,6 +6,8 @@ The base is a fixed eval of real tasks. The skill measures first, changes one pi
 
 In the case that produced this skill, the score went from 42% to 96% in one day.
 
+It also ships a starter pack of rules that already proved themselves: a first-name canary that shows the rules loaded, shorter and more direct answers, less asking, memory in order, hooks for the "never" rules, a lean team of agents and a weekly watch.
+
 ## Install
 
 1. Download this folder (**Code → Download ZIP**, or `git clone`).
