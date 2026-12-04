@@ -127,7 +127,17 @@ What one real case measured, on 38 short rule-following tasks:
 | Mid model + stronger advisor | 96% to 99% | US$ 0.020 to 0.052 |
 | Small model alone | 82% | US$ 0.004 |
 
-The advisor changed nothing on short tasks: the mid model alone scored the same for the same cost or less. The small model lost 17 points, so it stayed only in read-only search subagents. Check which model your default really is before you label a run: in this case the "strongest model" baseline turned out to be the mid model with an advisor.
+The advisor changed nothing on short tasks: the mid model alone scored the same for the same cost or less. The small model lost 17 points, so it stayed only in read-only search subagents. A second test used 7 fact-finding tasks where the main model had to delegate the search:
+
+| Setup | Right answers | Cost per answer | Time |
+|---|---|---|---|
+| Mid model searches by itself | 14 of 14 | US$ 0.084 | 13 s |
+| Mid model + small-model search subagent + strongest advisor | 13 of 14 | US$ 0.099 | 29 s |
+| Mid model + mid-model search subagent + strongest advisor | 13 of 14 | US$ 0.143 | 21 s |
+
+For a single lookup, a subagent cost more and took twice as long, with no gain. The small-model subagent was the cheaper of the two subagents with the same score. The advisor was never called. Subagents pay off when the search would flood the main context or when several searches run in parallel, and this test does not measure that. To force a subagent's model in a test, declare the agent with `--agents` and a `model` field, then confirm the model in `modelUsage` of the JSON output.
+
+Check which model your default really is before you label a run: in this case the "strongest model" baseline turned out to be the mid model with an advisor.
 
 ## Phase 6: keep the eval alive
 
