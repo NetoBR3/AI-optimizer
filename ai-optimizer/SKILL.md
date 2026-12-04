@@ -110,6 +110,26 @@ Several agents spend 3 to 10 times more tokens than one agent on the same task. 
 2. Run the eval at medium and at high.
 3. Raise the effort only if the score rises. High effort with no gain is pure spending.
 
+### Test the model split
+
+A popular setup splits the work by model: a mid model runs the session, a small model runs search subagents, a strong model reviews, and the strongest model is the advisor. Do not adopt it on faith. Test each piece on the eval.
+
+1. Run the eval once per candidate main model: `EVAL_EXTRA="--model sonnet" python scripts/run.py sonnet 2`. Repeat for the small model and for the model the person uses today.
+2. Run the mid model with an advisor: `EVAL_EXTRA="--model sonnet --advisor opus"`. The advisor must rank at or above the main model.
+3. Compare score and cost per answer. Pick the cheapest model that keeps the score.
+4. Keep the strong model for reviewers and for hard, long work. The eval of short tasks does not measure that work.
+
+What one real case measured, on 38 short rule-following tasks:
+
+| Setup | Score | Cost per answer |
+|---|---|---|
+| Strongest model alone | 96% | US$ 0.043 |
+| Mid model alone | 99% | US$ 0.021 |
+| Mid model + stronger advisor | 96% to 99% | US$ 0.020 to 0.052 |
+| Small model alone | 82% | US$ 0.004 |
+
+The mid model matched the strongest one at half the cost. The advisor changed nothing on short tasks. The small model lost 15 points, so it stayed only in read-only search subagents.
+
 ## Phase 6: keep the eval alive
 
 1. Every new failure becomes a new task in the eval.
@@ -135,7 +155,7 @@ One owner applied the 6 phases in one day. The score went from 42% to 96%. What 
 12. **A routine reviewer may not be worth it.** A reviewer on every e-mail draft gave the same score (14 of 15) and cost 2.6 times more. It was removed. The reviewer stayed only where a mistake is expensive.
 13. **Read the failures and write the exact rule.** The long answers always carried the same extras: the age of the data, "I did not verify", a sentence after the list. A rule that forbids each extra by name took the score from 89% to 96%.
 14. **A long memory file needs a summary at the top.** A file with a lot of history makes Claude dump the history. Two summary lines at the start help.
-15. **Social media tricks go through the eval too.** Before adopting a tip (a cheaper model with an advisor, new agents), read the official page and run the eval with and without it. In this case a cheaper model with a stronger advisor gave the same score and no savings on short tasks.
+15. **Social media tricks go through the eval too.** Before adopting a tip (a cheaper model with an advisor, new agents), read the official page and run the eval with and without it. In this case the advisor changed nothing on short tasks, and the real saving came from the cheaper main model alone.
 
 ## Routine
 
